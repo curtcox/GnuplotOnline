@@ -1,19 +1,19 @@
 {
   "dependencies": {
-    "index.html": "9caaa2fb9ec18a4fefd5a24aedb56a3c1d39a09caa6c3bba4427f7b00a19bf43",
+    "index.html": "bef0305cca7de971febfd7b06f55262bf9240386b52035886cf3775d2f30e3a5",
     "fragment-kit.config.json": "122c5a069913e4b57b228f888932d23265247c0184fb12da2dda703ca62c3b73",
-    "src/gnuplot-sandbox.js": "a69546fbc8f8c1ff7b6343d219f7cbe19db96ba1bae341e3108912a4753bc1ca",
-    "src/app.js": "0df7bd52cc6258749f8300b53f061f5b3f63af2d24f02d2b4439ba360e1f7b6e",
+    "src/gnuplot-sandbox.js": "53d98fa84966e7008e05834ce7850c6c4d25b9486bc4a08d4d883d204e617bb0",
+    "src/app.js": "d91799ecbc33c1e7a26e1a513b6ac267380b779c9eca7261bf4cd146893a6b30",
     "src/app.css": "baece7e8c7d1abbdb65bb2f768f0eb8cf241fe668b97e9ae5b4947c1b1255806",
-    "src/fragment-config.mjs": "98c0fb1ddf09245cfb8fdd0b20d9a6a653f69a0d994cb14ee7bd802d4a4e7efb",
+    "src/fragment-config.mjs": "418621fadd0426579c1e41103b3b25d52cab2fa7091f56b6ad0ab72f79ceeed2",
     "src/examples.js": "d87eb3d4dcdaf7eea49e505d218e230ccad835d2c91496a9188c2bb977823a62",
     "src/gnuplot-core.js": "8460e8e5b7eec0666dfc44139139a17ecf00d027eded30b1b16a5f18885647c4",
     "vendor/gnuplot/gnuplot.js": "72fbcf1029670ea7453eafacefbff36f3c21a8a42b15fae9030144344425f7b2",
     "vendor/gnuplot/gnuplot.wasm": "b100192974f908250b67c02d1131e270b74e74bc8f80fab1d2fd1adaf0f3fbe0",
-    "vendor/fragment-kit-v0.5.0/src/core/url-state.js": "ce78a70728b4d28a19570d84d0edd3a7ee338e8e6844f170221ae6048d9cf0b7",
-    "vendor/fragment-kit-v0.5.0/vendor/hashbin-sdk-v0.4.0.mjs": "82f25ffe41a0ff79a060fb593754a286e1c85c2502878ab387c3d0045b749fa5"
+    "vendor/fragment-kit-v0.7.0/src/core/url-state.js": "f4904b6d3535a3d01519be64f5cdd67b452d918f5dac5c117474744cf291808d",
+    "vendor/fragment-kit-v0.7.0/vendor/hashbin-sdk-v0.4.0.mjs": "82f25ffe41a0ff79a060fb593754a286e1c85c2502878ab387c3d0045b749fa5"
   },
-  "renderer": "0ae7b2f542bb555818242ce9562f035bfdec1c1634282bd82ed628c20de9202b",
+  "renderer": "cc171db305fc07728c2df94dbc317580a6f5f3ac0d1bf3f171a3fb01078a68dc",
   "examples": {
     "damped-wave": {
       "document": "9af53827a1ff74dd3b016262e8dcdad794965588c57e3fdcdc5223c4b2832fb8",
@@ -21,7 +21,7 @@
     },
     "functions": {
       "document": "2f47ed93e640e16beab3dcfd326bccbd6c079c823c24fc7a4bb7878eeb5ba5a8",
-      "cover": "32416196f5a70271a050a2cbaabe26a8b31be140804dafa0d5f527157008f635"
+      "cover": "669fc2ba379b9fd8fc83767dd2da03d6903778e0248f0cbe65cccddfadf71be6"
     },
     "temperature": {
       "document": "978cf7888dc3e29443409e89533f892c0f33be7ede0e28b778b6a0871d8877e2",
