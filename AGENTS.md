@@ -37,7 +37,7 @@ covers. Keep `examples/*.gp`/data synchronized with `src/examples.js`. After cha
 any shipped assets, run `node scripts/update-offline.mjs`; commit the content-versioned
 manifest. Offline installation is atomic: never claim readiness for an incomplete cache.
 
-The Fragment Kit migration is isolated on its own branch and PR.
+Fragment Kit pin changes are committed directly on `main`.
 The reusable Pages deployment is gated by the shared contracts and actual engine tests. Avoid changing Pages settings unnecessarily.
 
 ## URL identity and draft recovery
