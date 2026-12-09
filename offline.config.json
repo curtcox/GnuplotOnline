@@ -15,8 +15,8 @@
     "gallery/previews",
     "icons",
     "vendor/gnuplot",
-    "vendor/fragment-kit-v0.7.0/src",
-    "vendor/fragment-kit-v0.7.0/vendor",
+    "vendor/fragment-kit-v0.8.1/src",
+    "vendor/fragment-kit-v0.8.1/vendor",
     "fragment-kit.config.json",
     "ai-suite.json",
     "ai-comparison.json"

@@ -1,2 +1,2 @@
 // Generated manifest loads before the shared verified worker.
-importScripts('offline-assets.js', 'vendor/fragment-kit-v0.7.0/src/offline/sw-core.js');
+importScripts('offline-assets.js', 'vendor/fragment-kit-v0.8.1/src/offline/sw-core.js');

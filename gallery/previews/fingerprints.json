@@ -10,8 +10,8 @@
     "src/gnuplot-core.js": "8460e8e5b7eec0666dfc44139139a17ecf00d027eded30b1b16a5f18885647c4",
     "vendor/gnuplot/gnuplot.js": "72fbcf1029670ea7453eafacefbff36f3c21a8a42b15fae9030144344425f7b2",
     "vendor/gnuplot/gnuplot.wasm": "b100192974f908250b67c02d1131e270b74e74bc8f80fab1d2fd1adaf0f3fbe0",
-    "vendor/fragment-kit-v0.7.0/src/core/url-state.js": "f4904b6d3535a3d01519be64f5cdd67b452d918f5dac5c117474744cf291808d",
-    "vendor/fragment-kit-v0.7.0/vendor/hashbin-sdk-v0.4.0.mjs": "82f25ffe41a0ff79a060fb593754a286e1c85c2502878ab387c3d0045b749fa5"
+    "vendor/fragment-kit-v0.8.1/src/core/url-state.js": "f4904b6d3535a3d01519be64f5cdd67b452d918f5dac5c117474744cf291808d",
+    "vendor/fragment-kit-v0.8.1/vendor/hashbin-sdk-v0.4.0.mjs": "82f25ffe41a0ff79a060fb593754a286e1c85c2502878ab387c3d0045b749fa5"
   },
   "renderer": "cc171db305fc07728c2df94dbc317580a6f5f3ac0d1bf3f171a3fb01078a68dc",
   "examples": {
