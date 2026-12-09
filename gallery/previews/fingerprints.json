@@ -1,11 +1,11 @@
 {
   "dependencies": {
-    "index.html": "bef0305cca7de971febfd7b06f55262bf9240386b52035886cf3775d2f30e3a5",
+    "index.html": "5ed66a7956b526d9019f74fddb8720e2774906cbf1773ca14df17c574c7823ad",
     "fragment-kit.config.json": "122c5a069913e4b57b228f888932d23265247c0184fb12da2dda703ca62c3b73",
-    "src/gnuplot-sandbox.js": "53d98fa84966e7008e05834ce7850c6c4d25b9486bc4a08d4d883d204e617bb0",
-    "src/app.js": "d91799ecbc33c1e7a26e1a513b6ac267380b779c9eca7261bf4cd146893a6b30",
+    "src/gnuplot-sandbox.js": "7b3b1bdde37fbdacb5b26a0114616bc920ff2dea0b0fd92ba4863b792a79eead",
+    "src/app.js": "5938b45b401e5d04082526845d38a79191775c4b54a2a9669327a0e2df771aad",
     "src/app.css": "baece7e8c7d1abbdb65bb2f768f0eb8cf241fe668b97e9ae5b4947c1b1255806",
-    "src/fragment-config.mjs": "418621fadd0426579c1e41103b3b25d52cab2fa7091f56b6ad0ab72f79ceeed2",
+    "src/fragment-config.mjs": "8c985ee1444443c0f898dec31337a24a46f2f66ec414179e886c51480c91cc61",
     "src/examples.js": "d87eb3d4dcdaf7eea49e505d218e230ccad835d2c91496a9188c2bb977823a62",
     "src/gnuplot-core.js": "8460e8e5b7eec0666dfc44139139a17ecf00d027eded30b1b16a5f18885647c4",
     "vendor/gnuplot/gnuplot.js": "72fbcf1029670ea7453eafacefbff36f3c21a8a42b15fae9030144344425f7b2",
@@ -13,7 +13,7 @@
     "vendor/fragment-kit-v0.8.1/src/core/url-state.js": "f4904b6d3535a3d01519be64f5cdd67b452d918f5dac5c117474744cf291808d",
     "vendor/fragment-kit-v0.8.1/vendor/hashbin-sdk-v0.4.0.mjs": "82f25ffe41a0ff79a060fb593754a286e1c85c2502878ab387c3d0045b749fa5"
   },
-  "renderer": "cc171db305fc07728c2df94dbc317580a6f5f3ac0d1bf3f171a3fb01078a68dc",
+  "renderer": "134d64b5b68aa9608d1f8f53e68b0687c2d9c6d24fa31acd415d94aa484a7b11",
   "examples": {
     "damped-wave": {
       "document": "9af53827a1ff74dd3b016262e8dcdad794965588c57e3fdcdc5223c4b2832fb8",
@@ -21,7 +21,7 @@
     },
     "functions": {
       "document": "2f47ed93e640e16beab3dcfd326bccbd6c079c823c24fc7a4bb7878eeb5ba5a8",
-      "cover": "669fc2ba379b9fd8fc83767dd2da03d6903778e0248f0cbe65cccddfadf71be6"
+      "cover": "32416196f5a70271a050a2cbaabe26a8b31be140804dafa0d5f527157008f635"
     },
     "temperature": {
       "document": "978cf7888dc3e29443409e89533f892c0f33be7ede0e28b778b6a0871d8877e2",
