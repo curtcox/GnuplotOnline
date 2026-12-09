@@ -58,3 +58,27 @@ WASM suites in `tests/browser/all.cjs`, and URL/recovery checks in all engines.
 The shared gallery renderer needs an HTTP server only when generating covers;
 `--check` validates fingerprints without launching a browser. Original SVGs in
 `tests/fixtures/original-covers` continue to verify native engine output.
+
+## Ecosystem principles
+
+This repository is part of the 256t ecosystem and follows
+[PRINCIPLES.md](https://github.com/curtcox/Tools-for-pages-with-state-in-URL-fragments/blob/main/PRINCIPLES.md).
+Where these instructions and the principles disagree, the principles win unless a deviation below
+says otherwise. Do not add an undeclared deviation: if a task needs one, ask the owner, and record
+it here once approved (PRINCIPLES.md §13).
+
+### Deviations
+
+From the first audit against the default branch on 2026-12-09. Each entry is backed by evidence in
+this repository; rules not yet checked are listed separately. Remove an entry when it is fixed.
+
+- **§5.4 (fleet decision pending)** Opening a link runs the document's code in the sandbox unless the
+  link has `run=0`. This follows Fragment Kit's `run` default (`run: params.get('run') !== '0'` in
+  `core/url-state.js`), which conflicts with §5.4 as written. Plan: the owner decides once for the
+  whole fleet, either to make incoming links wait for an explicit Run or to amend §5.4 to allow
+  sandboxed auto-run.
+- **§3.2.1** The CSP in `index.html` (and `gallery.html`) hard-codes `https://ai.hashbin.page` and the
+  content hosts, so a fork that configures other hosts in `fragment-kit.config.json` must edit HTML.
+  Plan: generate the CSP from the config.
+
+Not yet audited: §5.3, §5.5, §6.2, §6.3, §7.1, §10.1, §11.
