@@ -6,12 +6,13 @@
     "test": "node --test tests/*.test.js",
     "test:browser": "node tests/browser/all.cjs",
     "previews": "node scripts/render-gallery.mjs",
-    "check": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs && tasklines check --strict TASKS.md",
     "test:urls": "node tests/browser/url-state.cjs",
     "test:ai:browser": "node tests/browser/ai.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",
-    "playwright": "1.64.1"
+    "playwright": "1.64.1",
+    "todo": "github:curtcox/todo#v0.1.0"
   }
 }

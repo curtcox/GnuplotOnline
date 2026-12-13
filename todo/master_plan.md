@@ -277,6 +277,8 @@ failure blocks nothing. Branch protection could be added later if wanted.
 
 ## Phases
 
+Progress is tracked in [TASKS.md](../TASKS.md).
+
 1. **Skeleton and deploy.**
    - Add `deploy.yml`, a minimal `index.html` that renders a hard-coded plot through the
      vendored engine in a worker, `vendor/gnuplot/` with provenance and licences, and the README.
@@ -331,6 +333,8 @@ Each phase is one commit (or a few) on a branch, with a PR into `main`. Merging 
   use the repo's casing.
 
 ## Implementation status — 2026-10-24
+
+Open work is tracked in [TASKS.md](../TASKS.md).
 
 - [x] Vendored WASM, shared runner, worker/client and GitHub Pages workflow.
 - [x] Ace mode/autocomplete, live rendering, line diagnostics, splitter, preview controls and exports.
