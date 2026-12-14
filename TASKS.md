@@ -27,8 +27,9 @@ to `main`, at the owner's request.
 
 ## Open
 
-- [ ] Isolate the editor's worker, which HashBin's app safety report flags as its only advisory ^worker-isolation
+- [x] Isolate the editor's worker, which HashBin's app safety report flags as its only advisory ^worker-isolation done:2026-12-14
   Also tracked in hashbin.org as `^B13-gnuplot`.
+  Done 2026-10-30 (2d09b70): plotting runs in createSandbox({ origin: 'opaque' }); HashBin's live safety report on 2026-12-14 has no worker advisory
 
 ## Ecosystem principles
 
