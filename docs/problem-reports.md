@@ -26,4 +26,4 @@ form that you can copy, download or file as a GitHub issue. That form can includ
 
 Set `feedback.problemReports` in `fragment-kit.config.json` to your own SubEtha topic, its public key and your
 site's address, then run `node scripts/update-offline.mjs`. See
-[the kit's guide](../vendor/fragment-kit-v0.12.0/docs/bug-reports.md). Without it there is no **Report a problem** button.
+[the kit's guide](../vendor/fragment-kit-v0.12.1/docs/bug-reports.md). Without it there is no **Report a problem** button.

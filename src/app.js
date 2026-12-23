@@ -1,11 +1,11 @@
 import {mountClientAi,aiCallback} from './ai-client.js';
 if(aiCallback()) await new Promise(()=>{});
 import { LocalDrafts, RenderScheduler, HashBinPanel, ShareClient, compactShell,createShell, mountMobileTabs,
-  createQrDialog, createShareDialog, openLibrary, createLibraryPanel, showFailure, recordStep } from '../vendor/fragment-kit-v0.12.0/src/index.js';
+  createQrDialog, createShareDialog, openLibrary, createLibraryPanel, showFailure, recordStep } from '../vendor/fragment-kit-v0.12.1/src/index.js';
 import { mountPhoneToolbar } from './phone-toolbar.js';
 import { config, type, urlState, HashBinDocuments, HashBinStore, compress, decompress } from './fragment-config.mjs';
 // Keep legacy test/document entry points during this migration; production uses imports.
-import * as Kit from '../vendor/fragment-kit-v0.12.0/src/index.js';
+import * as Kit from '../vendor/fragment-kit-v0.12.1/src/index.js';
 Object.assign(globalThis, { HashBinDocuments: { ...HashBinDocuments, ...Object.fromEntries(['isCID','cidLength','bytes','encode64','decode64','verify'].map(key => [key, Kit[key]])) },
   LZString: { compressToEncodedURIComponent: compress, decompressFromEncodedURIComponent: decompress } });
 /* Browser glue. The engine, documents and exports stay independent of the UI. */
