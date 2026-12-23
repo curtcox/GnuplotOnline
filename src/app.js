@@ -1,10 +1,11 @@
 import {mountClientAi,aiCallback} from './ai-client.js';
 if(aiCallback()) await new Promise(()=>{});
 import { LocalDrafts, RenderScheduler, HashBinPanel, ShareClient, compactShell,createShell, mountMobileTabs,
-  createQrDialog, createShareDialog, openLibrary, createLibraryPanel } from '../vendor/fragment-kit-v0.8.1/src/index.js';
+  createQrDialog, createShareDialog, openLibrary, createLibraryPanel, showFailure, recordStep } from '../vendor/fragment-kit-v0.12.0/src/index.js';
+import { mountPhoneToolbar } from './phone-toolbar.js';
 import { config, type, urlState, HashBinDocuments, HashBinStore, compress, decompress } from './fragment-config.mjs';
 // Keep legacy test/document entry points during this migration; production uses imports.
-import * as Kit from '../vendor/fragment-kit-v0.8.1/src/index.js';
+import * as Kit from '../vendor/fragment-kit-v0.12.0/src/index.js';
 Object.assign(globalThis, { HashBinDocuments: { ...HashBinDocuments, ...Object.fromEntries(['isCID','cidLength','bytes','encode64','decode64','verify'].map(key => [key, Kit[key]])) },
   LZString: { compressToEncodedURIComponent: compress, decompressFromEncodedURIComponent: decompress } });
 /* Browser glue. The engine, documents and exports stay independent of the UI. */
@@ -29,6 +30,8 @@ Object.assign(globalThis, { HashBinDocuments: { ...HashBinDocuments, ...Object.f
   const local = safeStorage('localStorage');
   const drafts = new LocalDrafts({ storage: local, key: 'gnuplotonline:document', serialize: value => HashBinDocuments.serialize(value), parse: value => HashBinDocuments.parse(value) });
   const setError = message => { $('error').textContent = message; $('error').hidden = !message; $('preview').classList.toggle('stale', !!message); };
+  // For errors that may be a defect; the script's own errors go through setError and are never reported.
+  const fail = (error, doing) => { setError(error.message); showFailure($('error'), error, { doing }); };
   const client = new GnuplotClient({ onSlow: () => { $('status').textContent = 'Still running…'; $('cancel').hidden = false; } });
   const scheduler = new RenderScheduler({ detect: () => {}, render: render, renderDelay: 350 });
   let annotations = [];
@@ -70,7 +73,7 @@ Object.assign(globalThis, { HashBinDocuments: { ...HashBinDocuments, ...Object.f
       $('cancel').hidden = true;
       annotate(next.errors);
       const failed = next.exitCode !== 0 || next.errors.length;
-      if (failed) { setError(next.stderr || `gnuplot exited with code ${next.exitCode}.`); $('status').textContent = 'Check your script'; return; }
+      if (failed) { recordStep('the script had errors', { errors: next.errors.length, exit: next.exitCode }); setError(next.stderr || `gnuplot exited with code ${next.exitCode}.`); $('status').textContent = 'Check your script'; return; }
       setError(''); result = next;
       if (next.svg) { next.svg = cleanSvg(next.svg); mountSvg(next.svg); }
       else {
@@ -84,10 +87,11 @@ Object.assign(globalThis, { HashBinDocuments: { ...HashBinDocuments, ...Object.f
       $('output').textContent = [next.stdout, next.stderr].filter(Boolean).join('\n'); $('output-panel').hidden = !$('output').textContent;
       $('status').textContent = `Rendered in ${Math.round(next.ms)} ms`;
       $('export-format').value = next.svg ? 'svg' : next.terminal === 'dumb' ? 'text' : 'other';
+      recordStep('rendered a plot', { ms: Math.round(next.ms), pages: next.pages, svg: Boolean(next.svg), files: Object.keys(files.files).length });
       window.dispatchEvent(new Event('gnuplot-rendered'));
     } catch (error) {
       if (ownRevision !== revision || error.message === 'Cancelled') return;
-      setError(error.message); $('status').textContent = 'Rendering stopped'; $('cancel').hidden = true;
+      fail(error, 'Rendering the plot'); $('status').textContent = 'Rendering stopped'; $('cancel').hidden = true;
     }
   }
   function persist(edit = false) { drafts.attempt(snapshot(), edit === true); }
@@ -132,6 +136,8 @@ Object.assign(globalThis, { HashBinDocuments: { ...HashBinDocuments, ...Object.f
   compactShell({header:shell.header,toolbar:document.querySelector(".toolbar"),status:document.querySelector("body > footer")});
   shell.header.querySelector('.fk-more').id = 'more';
   document.querySelector('.mobile-tabs').remove(); document.querySelector('.toolbar > #more').remove();
+  // The status line sits in More; stopping a run has to stay in reach.
+  $('render').after($('cancel'));
   for (const id of ['share','qr-open']) document.querySelector('.toolbar').insertBefore($(id), $('extra-tools'));
   const extra = $('extra-tools'); shell.drawer.body.append(extra); extra.classList.add('kit-tools');
   for (const id of ['hashbin-save','hashbin-load','hashbin-cid','hashbin-status','hashbin-dialog','qr-dialog']) $(id).remove();
@@ -145,7 +151,7 @@ Object.assign(globalThis, { HashBinDocuments: { ...HashBinDocuments, ...Object.f
       clearTimeout(persistTimer); urlState.cancel(); saved = { fingerprint: value, link }; history.replaceState(null, '', link); refreshShare();
       if (pendingQrSave) { pendingQrSave = false; hashbin.dialog.close(); qr.open(link); }
     } });
-  const library = await openLibrary({ config, type }).catch(error => { $('status').textContent = error.message; return null; });
+  const library = await openLibrary({ config, type }).catch(error => { showFailure($('status'), error, { doing: 'Opening the library' }); return null; });
   if (library) libraryPanel = createLibraryPanel({ library, store, urlState, getSnapshot: snapshot, getFingerprint: fingerprint,
     container: document.querySelector('.toolbar'), drafts,
     onLoad: doc => { hashbin.cancelLoad(); apply(doc, { run: false }); refreshShare({ address: true }); $('status').textContent = 'Library revision loaded — press Render.'; } });
@@ -215,19 +221,20 @@ Object.assign(globalThis, { HashBinDocuments: { ...HashBinDocuments, ...Object.f
   async function download() {
     try {
       const format = $('export-format').value;
+      recordStep('exported', { format });
       if (format === 'source' || format === 'inline') return PlotExport.download(format === 'inline' ? PlotExport.inlineData(editor.getValue(), files.files) : editor.getValue(), 'plot.gp');
-      if (!result) throw new Error('Render a plot first.');
+      if (!result) return setError('Render a plot first.');
       if (format === 'svg' || format === 'png') {
-        if (!result.svg) throw new Error('This terminal does not produce an SVG. Choose Text output or Terminal file.');
+        if (!result.svg) return setError('This terminal does not produce an SVG. Choose Text output or Terminal file.');
         PlotExport.download(format === 'png' ? await PlotExport.png(result.svg) : result.svg, 'plot.' + format, 'image/svg+xml');
       } else if (format === 'text') PlotExport.download(result.stdout, 'plot.txt');
       else {
         const outputs = result.outputs.filter(output => !result.svg || !output.name.endsWith('.svg'));
-        if (!outputs.length) throw new Error('The script did not produce another output file.');
+        if (!outputs.length) return setError('The script did not produce another output file.');
         // Related terminal files (e.g. epslatex) are all needed to use the result.
         outputs.forEach(output => PlotExport.download(output.bytes, output.name, 'application/octet-stream'));
       }
-    } catch (error) { setError(error.message); }
+    } catch (error) { fail(error, 'Exporting the plot'); }
   }
   $('download').onclick = download;
   $('share').onclick = () => { shell.drawer.dialog.close(); refreshShare({ address: true }); shareDialog.open(); };
@@ -278,6 +285,7 @@ Object.assign(globalThis, { HashBinDocuments: { ...HashBinDocuments, ...Object.f
       if (initial) store.retireLegacyTokens().catch(() => {});
       const loadRevision = revision;
       const parsed = urlState.parse(location.href); autorun = parsed.run;
+      recordStep('opened a plot', { from: parsed.kind });
       if (parsed?.kind === 'publish') {
         // Edits made while the return was verified win over it. Detached
         // library/revision callbacks restore the snapshot and report onDetached.
@@ -292,17 +300,21 @@ Object.assign(globalThis, { HashBinDocuments: { ...HashBinDocuments, ...Object.f
         void libraryPanel?.opened(doc, { record: false });
       } else if (parsed?.kind === 'cid') {
         await hashbin.load(parsed.cid);
-        if (loadRevision === revision && hashbin.status.textContent !== 'Loaded from HashBin.') { setError(hashbin.status.textContent); $('status').textContent = hashbin.status.textContent; }
+        if (loadRevision === revision && hashbin.status.textContent !== 'Loaded from HashBin.') {
+          // The panel offers the report beside its own message; the first node is the message alone.
+          const message = hashbin.status.firstChild?.textContent ?? ''; setError(message); $('status').textContent = message;
+        }
         return;
       }
       if (parsed.kind === 'none') { const params = new URL(location.href).searchParams; const doc = { src: GnuplotExamples.defaultSource, gnuplot: { width: params.get('w') || 800, height: params.get('h') || 600, background: params.get('bg') } }; apply(doc, {run:parsed.run}); void libraryPanel?.opened(doc, { record: false }); }
       refreshShare();
-    } catch (error) { setError(error.message); $('status').textContent = error.message; }
+    } catch (error) { fail(error, 'Opening the link'); $('status').textContent = error.message; }
     finally { document.body.dataset.ready = 'true'; }
   }
   let lastNavigation = location.href;
   const navigate = event => { if (event.type === 'hashchange' && event.newURL !== location.href) return; if (location.href === lastNavigation) return; lastNavigation = location.href; void loadUrl(); };
   window.addEventListener('hashchange', navigate); window.addEventListener('popstate', navigate);
   aiUI=await mountClientAi({config,type,urlState,getSnapshot:snapshot,getFingerprint:fingerprint,container:shell.drawer.body,toolbar:document.querySelector('.toolbar'),status:message=>$('status').textContent=message,onApply:doc=>{aiHold=true;apply(doc,{run:false,fromAi:true});persist(true);refreshShare({address:true});$('status').textContent='Change accepted — press Render.';void libraryPanel?.opened(doc,{record:false});}});
+  mountPhoneToolbar({ header: shell.header, toolbar: document.querySelector('.toolbar'), menu: shell.drawer.body, keep: '.fk-tabs, #render, #cancel, #ask-open' });
   await loadUrl({ initial: true });
 })();

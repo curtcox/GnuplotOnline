@@ -18,7 +18,7 @@ test('redirect saves restore source and files after approval or cancellation; le
  const store=new HashBinStore({clientId:'test',transactionStorage,loadSDK:async()=>({HashBinClient:class{publish(){return Promise.resolve({redirected:true})}async handlePublishCallback(){if(outcome!=='approve')throw Object.assign(new Error('access_denied'),{clientState:{snapshot}});return {cid:fullCID(payload),clientState:{snapshot}}}}})});
  await store.init();assert.equal(await store.published('#'+cid('plot x')),null);
  await store.publish(payload,snapshot);assert.deepEqual(await store.published('#hashbin_publish=s&cid=x'),{cid:fullCID(payload),snapshot});
- await store.publish(payload,snapshot);outcome='cancel';assert.deepEqual(await store.published('#hashbin_publish=s&error=access_denied'),{error:'The save was cancelled on HashBin.',snapshot});
+ await store.publish(payload,snapshot);outcome='cancel';assert.deepEqual(await store.published('#hashbin_publish=s&error=access_denied'),{error:'The save was cancelled on HashBin.',expected:true,snapshot});
  const local=storage();let revoked=0,loaded=0;const legacy=new HashBinStore({clientId:'test',legacyStorage:local,loadSDK:async()=>{loaded++;return {HashBinClient:class{async disconnect(){revoked++;local.removeItem('hashbin:tokens:test')}}}}});
  assert.equal(await legacy.retireLegacyTokens(),false);assert.equal(loaded,0);local.setItem('hashbin:tokens:test','{"refreshToken":"old"}');assert.equal(await legacy.retireLegacyTokens(),true);assert.equal(revoked,1);
 });

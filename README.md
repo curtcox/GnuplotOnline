@@ -29,6 +29,8 @@ production build step. GitHub Pages deploys this repository root on pushes to `m
 - After the status says **Available offline**, the editor, engine and full gallery
   work offline. Install the app through your browser's Add to Home Screen/Install action.
   New cached versions offer **Update and reload**; the current source is saved first.
+- [Report a problem](docs/problem-reports.md) from **More** or beside an error, signed in or not. Nothing is
+  sent until you have seen it and choose to send it; your script and data are left out.
 
 The gallery contains 16 original examples: functions, file data, histograms, error bars,
 filled curves, polar/parametric plots, pm3d, image heatmaps, contours, multiplot, dates,

@@ -11,7 +11,8 @@ class GnuplotClient {
     this.pending = null;
     this.timers.clearTimeout(pending.timer); this.timers.clearTimeout(pending.slow);
     this.worker?.terminate(); this.worker = null;
-    pending.reject(new Error(reason));
+    // A choice or the time limit, not a defect to report.
+    pending.reject(Object.assign(new Error(reason), { expected: true }));
   }
   run(script, files = {}, options = {}) {
     this.cancel();

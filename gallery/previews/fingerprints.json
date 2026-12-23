@@ -1,83 +1,83 @@
 {
   "dependencies": {
-    "index.html": "5ed66a7956b526d9019f74fddb8720e2774906cbf1773ca14df17c574c7823ad",
+    "index.html": "b507d3fd7323c544cdf658fc88ca783fd78b68874e5c3e7acff515f02f50668f",
     "fragment-kit.config.json": "122c5a069913e4b57b228f888932d23265247c0184fb12da2dda703ca62c3b73",
-    "src/gnuplot-sandbox.js": "7b3b1bdde37fbdacb5b26a0114616bc920ff2dea0b0fd92ba4863b792a79eead",
-    "src/app.js": "5938b45b401e5d04082526845d38a79191775c4b54a2a9669327a0e2df771aad",
-    "src/app.css": "baece7e8c7d1abbdb65bb2f768f0eb8cf241fe668b97e9ae5b4947c1b1255806",
-    "src/fragment-config.mjs": "8c985ee1444443c0f898dec31337a24a46f2f66ec414179e886c51480c91cc61",
+    "src/gnuplot-sandbox.js": "dea99afaa344cee29b0008c79a85d1fe4129e990075d795e50414308111fa4b2",
+    "src/app.js": "f75889896bdb04554b049ced502588d0f89e206937297b04637bcaaa079e97ec",
+    "src/app.css": "739fc945d68ad737ed2a431ac1d8952677e0a02c44fab780b9f848851b585a45",
+    "src/fragment-config.mjs": "2a837e53fd30618b5748f6e9e9ef363aa1b49cc6cf5948788dc12b582bacc2db",
     "src/examples.js": "d87eb3d4dcdaf7eea49e505d218e230ccad835d2c91496a9188c2bb977823a62",
     "src/gnuplot-core.js": "8460e8e5b7eec0666dfc44139139a17ecf00d027eded30b1b16a5f18885647c4",
     "vendor/gnuplot/gnuplot.js": "72fbcf1029670ea7453eafacefbff36f3c21a8a42b15fae9030144344425f7b2",
     "vendor/gnuplot/gnuplot.wasm": "b100192974f908250b67c02d1131e270b74e74bc8f80fab1d2fd1adaf0f3fbe0",
-    "vendor/fragment-kit-v0.8.1/src/core/url-state.js": "f4904b6d3535a3d01519be64f5cdd67b452d918f5dac5c117474744cf291808d",
-    "vendor/fragment-kit-v0.8.1/vendor/hashbin-sdk-v0.4.0.mjs": "82f25ffe41a0ff79a060fb593754a286e1c85c2502878ab387c3d0045b749fa5"
+    "vendor/fragment-kit-v0.12.0/src/core/url-state.js": "e6777e71180eb6b464e31c1d6fb5fac4bd72c81b98b14d3e0ddbcf857501ef64",
+    "vendor/fragment-kit-v0.12.0/vendor/hashbin-sdk-v0.4.0.mjs": "82f25ffe41a0ff79a060fb593754a286e1c85c2502878ab387c3d0045b749fa5"
   },
-  "renderer": "134d64b5b68aa9608d1f8f53e68b0687c2d9c6d24fa31acd415d94aa484a7b11",
+  "renderer": "1bd483cc5756fae30832d8244c97705f63941c58446740622dfc5e69263258df",
   "examples": {
     "damped-wave": {
       "document": "9af53827a1ff74dd3b016262e8dcdad794965588c57e3fdcdc5223c4b2832fb8",
-      "cover": "7c133d214e7162aa4c178e1bcc683698ff19a71d31a66088ab18d9ed705e39d5"
+      "cover": "a59f29bce5fb2c73d22f40b8b905b47d86d2e54f827da258654cb72e535a50f0"
     },
     "functions": {
       "document": "2f47ed93e640e16beab3dcfd326bccbd6c079c823c24fc7a4bb7878eeb5ba5a8",
-      "cover": "32416196f5a70271a050a2cbaabe26a8b31be140804dafa0d5f527157008f635"
+      "cover": "5dd669578239cde0b7b6dc61396e32ffefeb755bd8034eef899a4c8d4c85caa9"
     },
     "temperature": {
       "document": "978cf7888dc3e29443409e89533f892c0f33be7ede0e28b778b6a0871d8877e2",
-      "cover": "c294f72e6863f3e98f72ba44e7698e2477207ab051c6fd9885c2f46e46efb5a8"
+      "cover": "c2af870df88b06b2014b1752c77f88129645955f67833c91881aa436340d3ce9"
     },
     "histogram": {
       "document": "78853bd3957b822968ce6ee164158a1496ea7ffedd4afc70215a79bdbf8b421b",
-      "cover": "7a900205f0eaea77ee8b391691407804dd5b755d46d3423f3c155008cd5a2665"
+      "cover": "52856992ee582320b55cc1c791117683126c8f82a381fa0635d690ee2f5fab6c"
     },
     "error-bars": {
       "document": "75ac864151c9beb46613e027100bc5e1c5d5b46d8eaa1a47600a201b3e7e6f98",
-      "cover": "b8b4b336305a7a579532b7ef01e92105ff35595b91441ffac73282c624f28f0d"
+      "cover": "f4425399d38a42522dbdc90ada5b1a9653a392a045d64cb77d1a1f3e8efe9715"
     },
     "filled-curves": {
       "document": "93b33dc1f57b90a70ffb5ce4868cdc7b7cb2eacf7fdac40e364d586a98ee6672",
-      "cover": "546351118ea6acfba9e000eb43c6538c473ef585d2a988789be80baeb4890d8c"
+      "cover": "d04605829fdf22a2267898490dedf8373b611b863c3415d8cf508ef3439522db"
     },
     "polar": {
       "document": "507ccd8dbcd656f0f5d422f6bfa346866f0d21d9811870031dc9ecb2175d58bb",
-      "cover": "37c3b040232ec856027d8d42dc0e4c6f072284bc72c9daa3cac908ecfdde28b5"
+      "cover": "ded8c539cbfd84d37b6d8fbd0464a43939272245e707416f22e709d0f799ed7c"
     },
     "parametric": {
       "document": "c01a074787008e4acbf96c71e2bb4e7aa168845fd88e5480e3365f141309c88e",
-      "cover": "56028203f2ad07503dd6b775188bee21e673473ea016f618c5e407c37212ca84"
+      "cover": "a2077d8c7efa420931537ff332b01550379b6bf9bfb59ff70afd78de04573e70"
     },
     "surface": {
       "document": "018da0283ff11c8f514def231206125e24fec88f3474b7a181c30cd28702f763",
-      "cover": "a5562c8f0359d3c59bd0595d44cbf7f915e178d075a03518c268157ce77e0a03"
+      "cover": "792be472e69e0039449270434a4fcfecaca07ab77dc2fdb3903b9d827327dd9e"
     },
     "heatmap": {
       "document": "2a1d8be5ef86a2ebd18ab8537addf8d328852e81eb97c39e2800b5a7704191b4",
-      "cover": "2d9818f644fd66d89bcfb5604e1dd567df222184059b786029f802e68be4b179"
+      "cover": "7bb69edb65e08a2ab0e0cc5cbb67ef01a4ebf3f8cbe557676e09e2e1b956bbdc"
     },
     "contours": {
       "document": "7a93bf856ad45b7d3a80dfcd0c9b68b9525e90a6223e8fcd74e74351a6cba7f7",
-      "cover": "4c0afed72d51204cb960b5d3e83c6c4c33ffe68a7f295a9a346290a5b1a24539"
+      "cover": "90a6d7f871b310875857aade61a371eb48d1fa8d160118590e2fb7f5a3a6eb1b"
     },
     "multiplot": {
       "document": "a594132ea8cdd9c561d090553aef2657335d000a5fc4c93dbd8b24a3ee65228b",
-      "cover": "633578c2a55a6fb0458ec6a3297240ec93ddec4364e5825dbb4b36b4261c1284"
+      "cover": "9cdd6ab53fb12064e61ad0f6d6a082804cb3d61ad8888559481849adcbe18ab9"
     },
     "time-series": {
       "document": "b8a251a6b3efe736c74dcd9a80b0634a793ec513fec4bb3508db36b0a5ee6cd9",
-      "cover": "1d89b29299e968c0312c96380f905e897bba277f33d0b2b508db2165df849417"
+      "cover": "f83f55588d83616f29f19eb3944af447b3b774e86c9581e374faae1f35e7ef65"
     },
     "fitting": {
       "document": "120a1687f1984c7da095dbb0d1cddf778ff79ea47d35e85faacde2ed5f781903",
-      "cover": "b22168a5dc1c9af8a993e29a43469788925e409fdd8a80163ab45bebda1372e6"
+      "cover": "1fa278d9ee7821729128490b584e373209864d2164ce7b847dcbbf064e82d324"
     },
     "vectors": {
       "document": "c106999ade88166eb011ac7a93f2cca7d983c6555960e8fa058cd2efbfdf8100",
-      "cover": "0634ca454511d402efe8ffade10960d727bd6d95b2ec82816230842f2ceb5db1"
+      "cover": "10f601f877f91724b775beb33c76bd6d844d447be1a7cf4897cdc757cb90ef38"
     },
     "annotations": {
       "document": "19b2ae2d7e087d0b756d47d0ee0297c084f4c97653a63a67e9791d3ffa74486d",
-      "cover": "bd3b7e62bb633ef0429330b559adf3bbd3984e7b5841fc270a95ed5dc51a126d"
+      "cover": "84fcd75ee8a325ea8186890b934a401d43f0e4a55d84512ba5af87ff06e26c64"
     }
   }
 }
