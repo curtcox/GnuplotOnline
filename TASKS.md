@@ -69,7 +69,7 @@ for something that is now repeated or kept in step by hand.
 - [x] Remove other apps knowledge from `src/domain-migration.js` ^migration-scope who:curt done:2026-12-29
   It holds other apps storage keys and gripeline validation. Owner decides: trim to gnuplot, or move the shared version into the kit
   Curt chose “Keep the HashBin generator and emit only the rules for each app.” The decision is complete. Gnuplot still needs to adopt the generated script.
-- [ ] Remove the unreferenced Fragment Kit v0.3.5 to v0.7.0 copies from `vendor/` ^vendor-prune who:claude needs:js,tests
+- [/] Remove the unreferenced Fragment Kit v0.3.5 to v0.7.0 copies from `vendor/` ^vendor-prune who:claude needs:js,tests
   About 80 MB; nothing outside vendor/ references them. Pin changes go on main, so the owner confirms
   Curt chose “Approve and delegate removal of those four unused versions.” Scope is Fragment Kit 0.3.5, 0.4.3, 0.5.0, and 0.7.0. Check the offline manifest and run the browser checks before landing.
 - [ ] HashBin emits app-specific migration scripts (its ^app-scoped-migration) ^migration-generator who:hashbin #external
