@@ -1,0 +1,28 @@
+{
+  "index.html": {
+    "default-src": "'self'",
+    "script-src": "'self' '{sandboxBootstrapHash}' blob: 'wasm-unsafe-eval'",
+    "style-src": "'self' 'unsafe-inline'",
+    "img-src": "'self' data: blob: https:",
+    "font-src": "'self' data:",
+    "connect-src": "'self' {content} {service} https://api.allorigins.win https://api.openai.com https://openrouter.ai https://api.anthropic.com https://generativelanguage.googleapis.com https://subetha.us",
+    "worker-src": "'self' blob:",
+    "frame-src": "'self' {ai}",
+    "object-src": "'none'",
+    "base-uri": "'self'",
+    "form-action": "'none'"
+  },
+  "gallery.html": {
+    "default-src": "'self'",
+    "script-src": "'self'",
+    "style-src": "'self' 'unsafe-inline'",
+    "img-src": "'self' data: blob: https:",
+    "font-src": "'self' data:",
+    "connect-src": "'self' {content} {service} https://api.allorigins.win https://api.openai.com https://openrouter.ai https://api.anthropic.com https://generativelanguage.googleapis.com",
+    "worker-src": "'self'",
+    "frame-src": "{ai}",
+    "object-src": "'none'",
+    "base-uri": "'self'",
+    "form-action": "'none'"
+  }
+}

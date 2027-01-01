@@ -126,6 +126,8 @@ pinned SDK.
 If the registration changes, update the `hashbin-client-id` meta tag in `index.html`,
 regenerate the offline manifest, and push. A fork needs its own
 [HashBin registration](https://hashbin.org/developers) matching its public return URL.
+To use other AI, HashBin or content hosts, set them in `fragment-kit.config.json` and run
+`node scripts/csp.mjs`, which rewrites the security policies from `scripts/csp.json`.
 
 ## Engine limitations
 
