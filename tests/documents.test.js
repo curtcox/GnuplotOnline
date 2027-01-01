@@ -70,3 +70,21 @@ test('HashBin local CIDs load offline and placeholder configuration explains set
   assert.equal((await store.load(cid)).src, 'plot x');
   await assert.rejects(store.init(), /registered client ID/);
 });
+test('one set of rules for data files: the engine, the messages and the help text follow DataFiles', () => {
+  const fs = require('node:fs'), path = require('node:path'), read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+  const file = DataFiles.size(DataFiles.MAX_FILE), total = DataFiles.size(DataFiles.MAX_TOTAL);
+  assert.deepEqual([file, total], ['2 MiB', '5 MiB']);
+  assert.ok(read('index.html').includes(`${file} per file · ${total} total`));
+  assert.ok(read('README.md').replace(/\s+/g, ' ').includes(`Each file is limited to ${file}, with source and data limited to ${total} total`));
+  assert.doesNotMatch(read('src/gnuplot-core.js'), /A-Za-z0-9\._-/);
+});
+test('the editor colours and completes the same words', () => {
+  const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), defined = {};
+  const ace = { define: (name, _, body) => { const exports = {}; defined[name] = exports; body(id => defined[id] || { inherits() {}, TextHighlightRules: class {}, Mode: class {} }, exports); } };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/mode-gnuplot.js'), 'utf8'), { ace });
+  const words = defined['ace/mode/gnuplot_words'], rules = new (function () { this.normalizeRules = () => {}; defined['ace/mode/gnuplot_highlight_rules'].GnuplotHighlightRules.call(this); })().$rules.start;
+  const token = word => rules.find(rule => /keyword|support/.test(rule.token) && new RegExp(`^${rule.regex}$`).test(word))?.token;
+  for (const word of words.KEYWORDS) assert.equal(token(word), 'keyword', word);
+  for (const word of words.SUPPORT) assert.equal(token(word), 'support.function', word);
+  assert.equal(new Set([...words.KEYWORDS, ...words.SUPPORT]).size, words.KEYWORDS.length + words.SUPPORT.length);
+});

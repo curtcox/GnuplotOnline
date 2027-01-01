@@ -21,7 +21,7 @@ test('sandbox queues runs, proxies only the runtime and removes the frame on can
   await tick();
   assert.equal(options.origin, 'opaque'); assert.equal(options.base, base);
   assert.deepEqual(options.proxy, ['https://gnuplot.hashbin.page/vendor/gnuplot/']);
-  assert.match(await options.source, /gnuplot-core.js[\s\S]*gnuplot-worker.js/);
+  assert.match(await options.source, /data-files.js[\s\S]*gnuplot-core.js[\s\S]*gnuplot-worker.js/);
   assert.deepEqual(sent, [{ id: 1 }]);
   sandbox.onmessage({ data: 'result' }); assert.deepEqual(events, ['result']);
   worker.terminate(); assert.equal(terminated, true);

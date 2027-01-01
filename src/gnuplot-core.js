@@ -1,7 +1,8 @@
 /** Shared runner, exercised in Node and inside the dedicated browser worker. */
 const GnuplotCore = (() => {
   const SUPPORT_FILES = ['prologue.ps','utf-8.ps','8859-1.ps','8859-15.ps','8859-2.ps','8859-9.ps','cp1250.ps','cp1251.ps','cp1252.ps','cp437.ps','cp850.ps','cp852.ps','koi8r.ps','koi8u.ps','aglfn.txt'];
-  const validName = name => /^[A-Za-z0-9._-]{1,64}$/.test(name) && !name.includes('..') && !['script.gp', 'out.svg', '.', '..'].includes(name);
+  // The page and the sandbox both load data-files.js too; its name rules are the only ones.
+  const validName = name => (typeof module !== 'undefined' ? require('./data-files.js') : globalThis.DataFiles).validName(name);
   const quote = value => String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/[\r\n]/g, ' ');
   function options(input = {}) {
     const dimension = (n, fallback) => Number.isFinite(+n) ? Math.max(100, Math.min(4096, Math.round(+n))) : fallback;
@@ -84,7 +85,7 @@ const GnuplotCore = (() => {
     }
     return { run };
   }
-  return { create, options, errors, validName, SUPPORT_FILES };
+  return { create, options, errors, SUPPORT_FILES };
 })();
 if (typeof module !== 'undefined') module.exports = GnuplotCore;
 else globalThis.GnuplotCore = GnuplotCore;

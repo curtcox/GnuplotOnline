@@ -16,8 +16,9 @@ Object.assign(globalThis, { HashBinDocuments: { ...HashBinDocuments, ...Object.f
   globalThis.editor = editor;
   editor.setTheme('ace/theme/tomorrow'); editor.session.setMode('ace/mode/gnuplot');
   editor.setOptions({ enableBasicAutocompletion: true, enableLiveAutocompletion: true, showPrintMargin: false, tabSize: 2, useSoftTabs: true });
+  const { KEYWORDS, SUPPORT } = ace.require('ace/mode/gnuplot_words');
   ace.require('ace/ext/language_tools').addCompleter({ getCompletions(_editor, _session, _position, _prefix, callback) {
-    callback(null, 'plot splot set unset reset fit stats do for while if else print pause replot title xlabel ylabel xrange yrange zrange grid key terminal output samples isosamples multiplot polar parametric palette pm3d using with lines points linespoints boxes histograms yerrorbars filledcurves vectors image sin cos exp log sqrt'.split(' ').map(value => ({ caption: value, value, meta: 'gnuplot', score: 800 })));
+    callback(null, [...KEYWORDS, ...SUPPORT].map(value => ({ caption: value, value, meta: 'gnuplot', score: 800 })));
   } });
   let aiUI=null,aiHold=false;
   let files = new DataFiles(), settings = GnuplotCore.options(), revision = 0, applying = false, result = null, pan = null;

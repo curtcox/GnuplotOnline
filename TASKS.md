@@ -52,10 +52,12 @@ for something that is now repeated or kept in step by hand.
   The example branch is duplicated in loadUrl and the QR onLoad; the origins differ only in run, address and library record
 - [ ] One declarative plot settings schema used by the core, the document type, URL readers and the HTML controls ^settings-schema
   Key, URL alias (w, h, bg), default, range and presets; 800, 600, white and 100 to 4096 now live in gnuplot-core, isDefault, index.html and loadUrl
-- [ ] One data file policy: gnuplot-core uses the DataFiles name rules, and limit messages come from the constants ^file-policy
+- [x] One data file policy: gnuplot-core uses the DataFiles name rules, and limit messages come from the constants ^file-policy done:2026-12-31
   gnuplot-core.js validName and data-files.js validName differ (only DataFiles reserves __proto__, constructor, prototype); errors hard-code 2 MiB and 5 MiB
-- [ ] One gnuplot keyword table for the Ace completer and the highlighting rules ^keywords
+  Done 2026-12-31: DataFiles has the only name rules (the sandbox loads it too), and its messages are built from its limits; a test holds the help text and README to them.
+- [x] One gnuplot keyword table for the Ace completer and the highlighting rules ^keywords done:2026-12-31
   The completer list in app.js and the regexes in mode-gnuplot.js disagree
+  Done 2026-12-31: ace/mode/gnuplot_words in src/mode-gnuplot.js feeds both the colours and the completions.
 - [ ] Generate `src/examples.js` from `examples/` and name the default by catalog id ^examples-generate
   Today a test only checks that the copies match, and defaultSource repeats the first sample
 - [ ] Make the editor state explicit instead of loose flags in the `src/app.js` closure ^app-state after:supersede,open-document

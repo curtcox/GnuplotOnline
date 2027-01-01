@@ -14,7 +14,7 @@ const GnuplotSandbox = {
         terminate() { this.closed = true; this.queue.length = 0; this.sandbox?.terminate(); } };
       Promise.resolve().then(loadSDK).then(sdk => {
         if (worker.closed) return;
-        const source = Promise.all(['gnuplot-core.js', 'gnuplot-worker.js'].map(file => fetchSource(new URL(file, base).href)))
+        const source = Promise.all(['data-files.js', 'gnuplot-core.js', 'gnuplot-worker.js'].map(file => fetchSource(new URL(file, base).href)))
           .then(parts => parts.join('\n;\n'));
         // The SDK awaits source after its frame loads; handle an earlier fetch rejection too.
         source.catch(() => {});
